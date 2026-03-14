@@ -1,0 +1,151 @@
+.pub {
+  min-height: 100vh;
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 3rem 1rem 5rem;
+  position: relative; overflow: hidden;
+}
+
+.pub__bg { position: fixed; inset: 0; pointer-events: none; }
+
+.pub__orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(140px); opacity: 0.3;
+}
+
+.pub__orb--1 {
+  width: 700px; height: 700px;
+  top: -200px; left: 50%; transform: translateX(-50%);
+  background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
+}
+
+.pub__orb--2 {
+  width: 400px; height: 400px;
+  bottom: -100px; right: 0;
+  background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
+}
+
+.pub__card {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 460px;
+  display: flex; flex-direction: column; align-items: center;
+}
+
+.pub__avatar {
+  width: 96px; height: 96px; border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #06b6d4);
+  display: grid; place-items: center;
+  font-size: 2rem; font-weight: 900; color: white;
+  border: 3px solid rgba(124,58,237,0.4);
+  box-shadow: 0 0 40px rgba(124,58,237,0.25);
+  margin-bottom: 1.25rem;
+  animation: avatarIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes avatarIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.pub__name {
+  font-size: 2rem; font-weight: 900; letter-spacing: -0.03em;
+  text-align: center;
+  animation: fadeUp 0.4s ease 0.1s both;
+}
+
+.pub__tagline {
+  color: var(--text-2); font-size: 0.95rem;
+  text-align: center; margin-top: 0.3rem;
+  animation: fadeUp 0.4s ease 0.15s both;
+}
+
+.pub__bio {
+  color: var(--text-3); font-size: 0.875rem; text-align: center;
+  max-width: 340px; margin-top: 0.75rem; line-height: 1.7;
+  animation: fadeUp 0.4s ease 0.2s both;
+}
+
+@keyframes fadeUp {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.pub__links {
+  width: 100%; margin-top: 2.5rem;
+  display: flex; flex-direction: column; gap: 0.75rem;
+}
+
+.pub__link {
+  width: 100%;
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer; text-align: left;
+  transition: all 0.2s;
+  animation: fadeUp 0.35s ease both;
+  position: relative; overflow: hidden;
+}
+
+.pub__link::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--pl-color);
+  border-radius: 3px 0 0 3px;
+}
+
+.pub__link:hover {
+  border-color: rgba(255,255,255,0.12);
+  transform: scale(1.015) translateY(-1px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.04);
+  background: var(--pl-bg);
+}
+
+.pub__link-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--pl-bg);
+  display: grid; place-items: center;
+  flex-shrink: 0; color: var(--pl-color);
+}
+
+.pub__link-icon svg { width: 22px; height: 22px; }
+
+.pub__link-body { flex: 1; min-width: 0; }
+
+.pub__link-title {
+  display: block; font-size: 1rem; font-weight: 700;
+}
+
+.pub__link-desc {
+  display: block; font-size: 0.8rem; color: var(--text-2); margin-top: 0.15rem;
+}
+
+.pub__link-arrow {
+  flex-shrink: 0; color: var(--text-3);
+  transition: transform 0.2s, color 0.2s;
+}
+
+.pub__link-arrow svg { width: 18px; height: 18px; }
+.pub__link:hover .pub__link-arrow { transform: translateX(3px); color: var(--pl-color); }
+
+.pub__empty { color: var(--text-3); text-align: center; padding: 2rem; }
+
+.pub__footer {
+  margin-top: 3rem;
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+}
+
+.pub__share {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.6rem 1.5rem;
+  border-radius: 30px;
+  border: 1px solid var(--border2);
+  background: var(--surface);
+  color: var(--text-2); font-size: 0.85rem; font-weight: 600;
+  transition: all 0.2s;
+}
+
+.pub__share svg { width: 15px; height: 15px; }
+.pub__share:hover { border-color: var(--accent); color: var(--accent); }
+
+.pub__brand { font-size: 0.75rem; color: var(--text-3); }

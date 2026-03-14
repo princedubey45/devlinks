@@ -1,0 +1,157 @@
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(8px);
+  display: grid; place-items: center;
+  z-index: 200; padding: 1rem;
+  animation: fadeIn 0.15s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: calc(var(--radius) + 4px);
+  width: 100%; max-width: 500px;
+  max-height: 90vh; overflow-y: auto;
+  box-shadow: var(--shadow), 0 0 0 1px rgba(255,255,255,0.03);
+  animation: slideUp 0.2s ease;
+}
+
+.modal__header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.5rem 1.75rem 0;
+}
+
+.modal__header h2 { font-size: 1.2rem; font-weight: 800; }
+
+.modal__close {
+  width: 32px; height: 32px; border-radius: 8px;
+  display: grid; place-items: center;
+  color: var(--text-3);
+  transition: all 0.15s;
+}
+
+.modal__close svg { width: 18px; height: 18px; }
+.modal__close:hover { background: var(--surface2); color: var(--text); }
+
+.modal__form { padding: 1.5rem 1.75rem; }
+
+.mf-group { margin-bottom: 1.25rem; }
+
+.mf-group label {
+  display: block;
+  font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--text-2);
+  margin-bottom: 0.5rem;
+}
+
+.mf-group input,
+.mf-group textarea {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  color: var(--text); font-size: 0.9rem;
+  outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.mf-group input:focus,
+.mf-group textarea:focus {
+  border-color: var(--m-accent, var(--accent));
+  box-shadow: 0 0 0 3px rgba(124,58,237,0.12);
+}
+
+.mf-group textarea { resize: vertical; }
+
+.mf-group input::placeholder,
+.mf-group textarea::placeholder { color: var(--text-3); }
+
+/* Platform grid */
+.mf-platform-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.mf-platform-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
+  padding: 0.65rem 0.4rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text-2);
+  font-size: 0.7rem; font-weight: 600;
+  transition: all 0.15s; cursor: pointer;
+}
+
+.mf-platform-btn svg { width: 18px; height: 18px; }
+.mf-platform-btn:hover { border-color: var(--p-color); color: var(--p-color); background: var(--p-bg); }
+
+.mf-platform-btn.active {
+  border-color: var(--p-color);
+  background: var(--p-bg);
+  color: var(--p-color);
+  box-shadow: 0 0 0 1px var(--p-color);
+}
+
+/* Toggle */
+.mf-toggle {
+  display: flex; align-items: center; gap: 0.75rem;
+  cursor: pointer; user-select: none;
+  font-size: 0.875rem; color: var(--text-2);
+  margin-bottom: 1.25rem;
+}
+
+.mf-toggle input { display: none; }
+
+.mf-toggle__track {
+  width: 40px; height: 22px; border-radius: 11px;
+  background: var(--surface3); border: 1px solid var(--border2);
+  position: relative; transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.mf-toggle__thumb {
+  position: absolute; top: 2px; left: 2px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--text-3); transition: all 0.2s;
+}
+
+.mf-toggle input:checked + .mf-toggle__track { background: var(--accent); border-color: var(--accent); }
+.mf-toggle input:checked + .mf-toggle__track .mf-toggle__thumb { left: 20px; background: white; }
+
+.modal__footer {
+  display: flex; gap: 0.75rem; justify-content: flex-end;
+  padding-top: 0.5rem;
+}
+
+.mf-btn {
+  padding: 0.65rem 1.4rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem; font-weight: 700;
+  transition: all 0.2s;
+}
+
+.mf-btn--ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-2);
+}
+
+.mf-btn--ghost:hover { border-color: var(--border2); color: var(--text); }
+
+.mf-btn--primary {
+  background: var(--accent);
+  color: white; border: none;
+}
+
+.mf-btn--primary:hover { background: #6d28d9; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(124,58,237,0.35); }
+
+@media (max-width: 480px) {
+  .mf-platform-grid { grid-template-columns: repeat(4, 1fr); }
+  .modal { max-width: 100%; }
+}
